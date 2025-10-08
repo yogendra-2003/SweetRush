@@ -1,24 +1,31 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import Navbar from "./components/Navbar";
+import Home from "./pages/Home";
+import Menu from "./pages/Menu";
+import Checkout from "./pages/Checkout";
+import Login from "./pages/Login"; // ✅ Import Login
+import Footer from "./components/Footer";
+import { CartProvider } from "./context/CartContext";
+import { AuthProvider } from "./context/AuthContext";
+import StarsBackground from "./components/StarsBackground";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AuthProvider>
+      <CartProvider>
+      <div className="relative bg-[#3B1E08] min-h-screen font-sans overflow-hidden">
+  <StarsBackground />
+  <Navbar />
+  <main className="pt-24 relative z-10">
+    <Home />
+    <Menu />
+    <Checkout />
+    <Login />
+  </main>
+  <Footer />
+</div>
+      </CartProvider>
+    </AuthProvider>
   );
 }
 
